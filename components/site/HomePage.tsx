@@ -4,6 +4,8 @@ import { t, type Key, type Lang } from "@/lib/copy";
 import { carouselLabels, slideMeta, slideOrder, slideText } from "@/lib/slides";
 import { HeroCarousel, type CarouselSlide } from "./HeroCarousel";
 import { Header, LangSwitch } from "./Header";
+import { BackgroundVideo } from "./BackgroundVideo";
+import { Flag } from "./Flag";
 import { Icon, type IconName } from "./Icon";
 import { Logo } from "./Logo";
 
@@ -215,10 +217,10 @@ export function HomePage({ lang }: { lang: Lang }) {
               {([
                 ["jp", "日", "japanMarketLabel", "japanMarketTitle", "japanMarketBody", ["japanMarket1", "japanMarket2", "japanMarket3"], "#japan-desk", "japanMarketLink"],
                 ["lu", "L", "luxMarketLabel", "luxMarketTitle", "luxMarketBody", ["luxMarket1", "luxMarket2", "luxMarket3"], "#luxembourg-desk", "luxMarketLink"],
-              ] as [string, string, Key, Key, Key, Key[], string, Key][]).map(([id, sym, label, title, body, list, href, link], i) => (
+              ] as [string, string, Key, Key, Key, Key[], string, Key][]).map(([id, , label, title, body, list, href, link], i) => (
                 <Reveal as="article" className="market" key={id} delay={i * 0.1}>
                   <div className="market__top">
-                    <span className={`symbol symbol--${id}`} aria-hidden="true">{sym}</span>
+                    <Flag country={id as "jp" | "lu"} className="flag--lg" />
                     <span className="label">{T(label)}</span>
                   </div>
                   <h3 className="h3">{T(title)}</h3>
@@ -348,7 +350,9 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* ============ BUSINESS HUB (navy) ============ */}
-        <section className="section section--navy" id="hub" aria-labelledby="hub-h">
+        <section className="section section--navy section--video" id="hub" aria-labelledby="hub-h">
+          <BackgroundVideo src="/video/tokyo-skytree-night-720.mp4" />
+          <div className="video-shade" aria-hidden="true" />
           <div className="wrap">
             <Reveal className="intro intro--split">
               <div className="intro">
@@ -385,7 +389,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <Reveal as="article" className="desk" key={id} delay={i * 0.1}>
                   <div className="desk__body" id={id}>
                     <div className="desk__head">
-                      <span className="monogram" aria-hidden="true">{mono}</span>
+                      <Flag country={mono === "JP" ? "jp" : "lu"} className="flag--lg" />
                       <div>
                         <p className="label">{T(eyebrow)}</p>
                         <h2 className="h2 desk__title">{T(title)}</h2>
