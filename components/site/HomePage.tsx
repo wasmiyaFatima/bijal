@@ -1,14 +1,15 @@
 import Image from "next/image";
-import { CountUp } from "@/components/motion/CountUp";
 import { Reveal } from "@/components/motion/Reveal";
 import { t, type Key, type Lang } from "@/lib/copy";
+import { aboutText } from "@/lib/about";
+import { aboutPath } from "@/lib/paths";
 import { carouselLabels, slideMeta, slideOrder, slideText } from "@/lib/slides";
 import { HeroCarousel, type CarouselSlide } from "./HeroCarousel";
-import { Header, LangSwitch } from "./Header";
+import { Footer } from "./Footer";
+import { Header } from "./Header";
 import { BackgroundVideo } from "./BackgroundVideo";
 import { Flag } from "./Flag";
 import { Icon, type IconName } from "./Icon";
-import { Logo } from "./Logo";
 
 /*
   BIJAL — one page, three languages (copy: the BIJAL website package, lib/copy.ts).
@@ -146,7 +147,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
         </div>
 
-        {/* ============ ABOUT ============ */}
+        {/* ============ ABOUT: a short teaser; the full story, governance, Comité d'Honneur and team are on the About page ============ */}
         <section className="section" id="about" aria-labelledby="about-h">
           <div className="wrap">
             <Reveal className="intro intro--split">
@@ -155,7 +156,9 @@ export function HomePage({ lang }: { lang: Lang }) {
               </div>
               <div className="intro__aside">
                 <p className="lead">{T("aboutLead")}</p>
-                <a className="link" href="#markets">{T("aboutLink")}</a>
+                <div className="btn-row">
+                  <a className="btn btn--navy" href={aboutPath[lang]}>{aboutText[lang].cta} <Arrow /></a>
+                </div>
               </div>
             </Reveal>
 
@@ -178,32 +181,6 @@ export function HomePage({ lang }: { lang: Lang }) {
                 </ol>
               </Reveal>
             </div>
-
-            <Reveal className="figures">
-              <div className="figure"><strong><CountUp to={3} /></strong><span>{T("figureLang")}</span></div>
-              <div className="figure"><strong><CountUp to={2} /></strong><span>{T("figureMarkets")}</span></div>
-              <div className="figure"><strong><CountUp to={5} /></strong><span>{T("figureMembership")}</span></div>
-              <p className="figures__note">{T("figureNote")}</p>
-            </Reveal>
-
-            <div className="purpose">
-              {([["visionLabel", "visionTitle", "visionBody"], ["missionLabel", "missionTitle", "missionBody"], ["valuesLabel", "valuesTitle", "valuesBody"]] as Key[][]).map(([l, h, b], i) => (
-                <Reveal as="article" key={l} delay={i * 0.08}>
-                  <span className="index">0{i + 1} / {T(l)}</span>
-                  <h3 className="h3">{T(h)}</h3>
-                  <p>{T(b)}</p>
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal className="governance">
-              <div>
-                <span className="label" style={{ color: "var(--gold-soft)" }}>{T("governanceLabel")}</span>
-                <h3 className="h3">{T("governanceTitle")}</h3>
-              </div>
-              <p>{T("governanceBody")}</p>
-              <a className="link" href="#contact">{T("governanceLink")}</a>
-            </Reveal>
           </div>
         </section>
 
@@ -573,41 +550,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </section>
       </main>
 
-      {/* ============ FOOTER ============ */}
-      <footer className="footer">
-        <div className="wrap footer__main">
-          <div className="footer__brand">
-            <Logo />
-            <p>{T("footerMission")}</p>
-            <LangSwitch lang={lang} />
-          </div>
-          <div className="footer__col">
-            <strong>{T("footerExplore")}</strong>
-            <a href="#about">{T("navAbout")}</a>
-            <a href="#membership">{T("navMembership")}</a>
-            <a href="#events">{T("navEvents")}</a>
-            <a href="#hub">{T("navHub")}</a>
-          </div>
-          <div className="footer__col">
-            <strong>{T("footerMarkets")}</strong>
-            <a href="#japan-desk">{T("navJapan")}</a>
-            <a href="#luxembourg-desk">{T("navLux")}</a>
-            <a href="#knowledge">{T("navKnowledge")}</a>
-            <a href="#newsroom">{T("navNews")}</a>
-          </div>
-          <div className="footer__col">
-            <strong>{T("footerConnect")}</strong>
-            <a href="#partners">{T("navPartners")}</a>
-            <a href="#contact">{T("navContact")}</a>
-            <a href="/privacy/">{T("privacy")}</a>
-            <a href="/terms/">{T("terms")}</a>
-          </div>
-        </div>
-        <div className="wrap footer__bottom">
-          <span>© 2026 BIJAL · {T("footerRights")}</span>
-          <a href="#top">{T("backTop")} ↑</a>
-        </div>
-      </footer>
+      <Footer lang={lang} />
     </>
   );
 }

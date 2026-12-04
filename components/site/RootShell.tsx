@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inria_Serif, Noto_Sans_JP, Noto_Serif_JP, Poppins } from "next/font/google";
 import { t, type Lang } from "@/lib/copy";
+import { aboutText } from "@/lib/about";
+import { aboutPath } from "@/lib/paths";
 import "@/app/globals.css";
 
 // The brand pairing (the deck's own faces): Inria Serif for headings, Poppins for text.
@@ -47,6 +49,22 @@ export function metadataFor(lang: Lang): Metadata {
       siteName: "BIJAL",
     },
     twitter: { card: "summary_large_image", title: titles[lang], images: ["/share.jpg"] },
+  };
+}
+
+export function metadataForAbout(lang: Lang): Metadata {
+  const base = metadataFor(lang);
+  const A = aboutText[lang];
+  return {
+    ...base,
+    title: A.metaTitle,
+    description: A.metaDescription,
+    alternates: {
+      canonical: aboutPath[lang],
+      languages: { en: aboutPath.en, fr: aboutPath.fr, ja: aboutPath.ja, "x-default": aboutPath.en },
+    },
+    openGraph: { ...base.openGraph, title: A.metaTitle, description: A.metaDescription, url: aboutPath[lang] },
+    twitter: { ...base.twitter, title: A.metaTitle },
   };
 }
 

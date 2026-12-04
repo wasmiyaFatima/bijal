@@ -1,5 +1,6 @@
 import { MobileMenu } from "@/components/motion/MobileMenu";
 import { t, type Key, type Lang } from "@/lib/copy";
+import { aboutPath, homePath } from "@/lib/paths";
 import { Logo } from "./Logo";
 
 const links: { href: string; key: Key }[] = [
@@ -13,18 +14,25 @@ const links: { href: string; key: Key }[] = [
   { href: "#partners", key: "navPartners" },
 ];
 
-const langs: { lang: Lang; href: string; label: string; name: string }[] = [
-  { lang: "en", href: "/", label: "EN", name: "English" },
-  { lang: "fr", href: "/fr/", label: "FR", name: "Français" },
-  { lang: "ja", href: "/ja/", label: "日本語", name: "日本語" },
+const langs: { lang: Lang; label: string; name: string }[] = [
+  { lang: "en", label: "EN", name: "English" },
+  { lang: "fr", label: "FR", name: "Français" },
+  { lang: "ja", label: "日本語", name: "日本語" },
 ];
 
-/** EN · FR · 日本語: each language is its own static page, so search engines index all three. */
-export function LangSwitch({ lang }: { lang: Lang }) {
+/** Where an in-page link goes: on the home page, the anchor; elsewhere, the home page's anchor. "About" is its own page. */
+export function hrefFor(lang: Lang, href: string, onHome: boolean) {
+  if (href === "#about") return aboutPath[lang];
+  return onHome ? href : `${homePath[lang]}${href}`;
+}
+
+/** EN · FR · 日本語: each language is its own static page, so search engines index all three. `page` keeps you on the same page. */
+export function LangSwitch({ lang, page = "home" }: { lang: Lang; page?: "home" | "about" }) {
+  const target = page === "about" ? aboutPath : homePath;
   return (
     <div className="lang" role="group" aria-label={t(lang, "languageLabel")}>
       {langs.map((l) => (
-        <a key={l.lang} href={l.href} hrefLang={l.lang} lang={l.lang} aria-label={l.name} aria-current={l.lang === lang ? "page" : undefined}>
+        <a key={l.lang} href={target[l.lang]} hrefLang={l.lang} lang={l.lang} aria-label={l.name} aria-current={l.lang === lang ? "page" : undefined}>
           {l.label}
         </a>
       ))}
@@ -32,24 +40,24 @@ export function LangSwitch({ lang }: { lang: Lang }) {
   );
 }
 
-export function Header({ lang }: { lang: Lang }) {
-  const items = links.map((l) => ({ href: l.href, label: t(lang, l.key) }));
+export function Header({ lang, onHome = true, page = "home" }: { lang: Lang; onHome?: boolean; page?: "home" | "about" }) {
+  const items = links.map((l) => ({ href: hrefFor(lang, l.href, onHome), label: t(lang, l.key), current: l.href === "#about" && page === "about" }));
   return (
     <header className="header">
       <a className="skip-link" href="#main">{t(lang, "skip")}</a>
       <div className="wrap header__bar">
-        <Logo label="BIJAL" />
+        <Logo label="BIJAL" href={onHome ? "#top" : homePath[lang]} />
         <nav className="nav" aria-label={t(lang, "primaryNav")}>
           {items.filter((it) => !it.href.includes("-desk")).map((it) => (
-            <a key={it.href} href={it.href}>{it.label}</a>
+            <a key={it.href} href={it.href} aria-current={it.current ? "page" : undefined}>{it.label}</a>
           ))}
         </nav>
         <div className="header__actions">
-          <LangSwitch lang={lang} />
-          <a className="btn btn--navy" href="#membership">{t(lang, "joinNav")}</a>
+          <LangSwitch lang={lang} page={page} />
+          <a className="btn btn--navy" href={hrefFor(lang, "#membership", onHome)}>{t(lang, "joinNav")}</a>
           <MobileMenu items={items} openLabel={t(lang, "openMenu")} closeLabel={t(lang, "close")}>
-            <LangSwitch lang={lang} />
-            <a className="btn btn--navy" href="#membership" style={{ marginTop: 20, width: "100%" }}>{t(lang, "joinNav")}</a>
+            <LangSwitch lang={lang} page={page} />
+            <a className="btn btn--navy" href={hrefFor(lang, "#membership", onHome)} style={{ marginTop: 20, width: "100%" }}>{t(lang, "joinNav")}</a>
           </MobileMenu>
         </div>
       </div>
