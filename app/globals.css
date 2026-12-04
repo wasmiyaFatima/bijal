@@ -808,3 +808,56 @@ html[lang="ja"] .slide__title { font-weight: 600; font-size: clamp(1.9rem, 1.3re
 .bgvideo.is-ready { opacity: .85; }
 .video-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(3, 16, 47, .6) 0%, rgba(3, 16, 47, .32) 45%, rgba(3, 16, 47, .82) 100%), linear-gradient(90deg, rgba(3, 16, 47, .55) 0%, rgba(3, 16, 47, .1) 100%); pointer-events: none; }
 .section--video .hub-card { background: rgba(3, 16, 47, .5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+
+/* ==========================================================================
+   v6: the market desks as two wide rows (so they no longer mirror the two gateway cards),
+   and larger count-up figures
+   ========================================================================== */
+.deskrows { display: grid; gap: 24px; }
+.deskrow { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding: clamp(32px, 4.5vw, 64px); border-radius: var(--radius-xl); position: relative; overflow: hidden; }
+.deskrow--light { background: #fffdf8; border: 1px solid var(--line-soft); box-shadow: var(--shadow-soft); }
+.deskrow--light::before { content: ""; position: absolute; left: 0; top: 28px; bottom: 28px; width: 4px; border-radius: 0 4px 4px 0; background: var(--red); }
+.deskrow--navy { background: var(--grad-navy); color: rgba(251, 248, 241, .82); box-shadow: var(--shadow-deep); }
+.deskrow--navy :is(h2, .label) { color: var(--ivory); }
+.deskrow--navy .label { color: var(--gold-soft); }
+.deskrow--navy .lead { color: rgba(251, 248, 241, .86); }
+.deskrow__intro { display: grid; gap: 18px; justify-items: start; }
+.deskrow__title { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.8rem); }
+.deskrow__intro .btn { margin-top: 8px; }
+.deskrow__steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.deskrow__steps li { display: grid; align-content: space-between; gap: 22px; min-height: 148px; padding: 22px 24px; border-radius: var(--radius); background: var(--paper); color: var(--navy); font-size: 1.02rem; line-height: 1.45; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.deskrow__steps li:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+.deskrow--navy .deskrow__steps li { background: rgba(255, 255, 255, .06); border: 1px solid rgba(251, 248, 241, .1); color: var(--ivory); }
+.deskrow--navy .deskrow__steps li:hover { background: rgba(255, 255, 255, .1); box-shadow: none; }
+.deskrow__n { font-family: var(--serif); font-size: 2.2rem; line-height: 1; font-weight: 300; color: var(--gold); }
+.deskrow--navy .deskrow__n { color: var(--gold-soft); }
+.deskrow:nth-child(2) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.deskrow:nth-child(2) .deskrow__intro { order: 2; }
+.deskrow:nth-child(2) .deskrow__steps { order: 1; }
+@media (max-width: 960px) {
+  .deskrow, .deskrow:nth-child(2) { grid-template-columns: 1fr; }
+  .deskrow:nth-child(2) .deskrow__intro, .deskrow:nth-child(2) .deskrow__steps { order: 0; }
+}
+@media (max-width: 520px) { .deskrow__steps { grid-template-columns: 1fr; } .deskrow__steps li { min-height: 0; grid-template-columns: 44px 1fr; align-items: baseline; } }
+
+/* the figures: large, red, tabular; they count up when they scroll into view */
+.figures { margin-top: clamp(72px, 9vw, 120px); }
+.figure { padding: clamp(36px, 4vw, 52px) 28px clamp(32px, 3.6vw, 44px); gap: 12px; }
+.figure strong { display: block; font-size: clamp(5rem, 2.6rem + 7vw, 9.5rem); font-weight: 300; line-height: .9; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--red); }
+.figure span:not(.sr-only):not(.count) { font-size: .86rem; font-weight: 500; letter-spacing: .16em; color: var(--navy); }
+.figure span.count { display: inline-block; min-width: .6em; }
+html[lang="ja"] .figure span:not(.sr-only):not(.count) { letter-spacing: .06em; }
+.figures__note { font-size: 1.3rem; }
+@media (max-width: 560px) { .figure strong { font-size: 4.2rem; } .figure span:not(.sr-only):not(.count) { font-size: .7rem; letter-spacing: .08em; } }
+
+/* the digits are the figure, not its label */
+.figure strong .count { font-size: inherit; letter-spacing: inherit; text-transform: none; color: inherit; font-weight: inherit; display: inline-block; min-width: .62em; }
+
+/* desks: nothing may push wider than the card; long button labels wrap on phones */
+.deskrow > * { min-width: 0; }
+@media (max-width: 640px) {
+  .deskrow__intro { justify-items: stretch; }
+  .deskrow__intro .btn { white-space: normal; text-align: left; justify-content: space-between; width: 100%; padding-block: 8px; }
+  .deskrow__intro .flag { justify-self: start; }
+}

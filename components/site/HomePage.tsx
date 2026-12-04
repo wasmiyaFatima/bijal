@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CountUp } from "@/components/motion/CountUp";
 import { Reveal } from "@/components/motion/Reveal";
 import { t, type Key, type Lang } from "@/lib/copy";
 import { carouselLabels, slideMeta, slideOrder, slideText } from "@/lib/slides";
@@ -179,9 +180,9 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
 
             <Reveal className="figures">
-              <div className="figure"><strong>3</strong><span>{T("figureLang")}</span></div>
-              <div className="figure"><strong>2</strong><span>{T("figureMarkets")}</span></div>
-              <div className="figure"><strong>5</strong><span>{T("figureMembership")}</span></div>
+              <div className="figure"><strong><CountUp to={3} /></strong><span>{T("figureLang")}</span></div>
+              <div className="figure"><strong><CountUp to={2} /></strong><span>{T("figureMarkets")}</span></div>
+              <div className="figure"><strong><CountUp to={5} /></strong><span>{T("figureMembership")}</span></div>
               <p className="figures__note">{T("figureNote")}</p>
             </Reveal>
 
@@ -381,26 +382,27 @@ export function HomePage({ lang }: { lang: Lang }) {
         {/* ============ MARKET DESKS ============ */}
         <section className="section" aria-label={T("footerMarkets")}>
           <div className="wrap">
-            <div className="desks">
+            <div className="deskrows">
               {([
-                ["japan-desk", "JP", "japanDeskEyebrow", "japanDeskTitle", "japanDeskLead", ["japanStep1", "japanStep2", "japanStep3", "japanStep4"]],
-                ["luxembourg-desk", "LU", "luxDeskEyebrow", "luxDeskTitle", "luxDeskLead", ["luxStep1", "luxStep2", "luxStep3", "luxStep4"]],
-              ] as [string, string, Key, Key, Key, Key[]][]).map(([id, mono, eyebrow, title, lead, steps], i) => (
-                <Reveal as="article" className="desk" key={id} delay={i * 0.1}>
-                  <div className="desk__body" id={id}>
-                    <div className="desk__head">
-                      <Flag country={mono === "JP" ? "jp" : "lu"} className="flag--lg" />
-                      <div>
-                        <p className="label">{T(eyebrow)}</p>
-                        <h2 className="h2 desk__title">{T(title)}</h2>
-                      </div>
-                    </div>
+                ["japan-desk", "jp", "light", "japanDeskEyebrow", "japanDeskTitle", "japanDeskLead", ["japanStep1", "japanStep2", "japanStep3", "japanStep4"]],
+                ["luxembourg-desk", "lu", "navy", "luxDeskEyebrow", "luxDeskTitle", "luxDeskLead", ["luxStep1", "luxStep2", "luxStep3", "luxStep4"]],
+              ] as [string, "jp" | "lu", "light" | "navy", Key, Key, Key, Key[]][]).map(([id, flag, tone, eyebrow, title, lead, steps]) => (
+                <Reveal as="article" className={`deskrow deskrow--${tone}`} key={id}>
+                  <div className="deskrow__intro" id={id}>
+                    <Flag country={flag} className="flag--lg" />
+                    <p className="label">{T(eyebrow)}</p>
+                    <h2 className="h2 deskrow__title">{T(title)}</h2>
                     <p className="lead">{T(lead)}</p>
-                    <ol className="desk-steps">
-                      {steps.map((k, j) => <li key={k}><span>0{j + 1}</span>{T(k)}</li>)}
-                    </ol>
-                    <a className="link" href="#contact" style={{ justifySelf: "start" }}>{T("requestGuide")}</a>
+                    <a className={`btn ${tone === "navy" ? "btn--light" : "btn--navy"}`} href="#contact">{T("requestGuide")} <Arrow /></a>
                   </div>
+                  <ol className="deskrow__steps">
+                    {steps.map((k, j) => (
+                      <li key={k}>
+                        <span className="deskrow__n">0{j + 1}</span>
+                        <span>{T(k)}</span>
+                      </li>
+                    ))}
+                  </ol>
                 </Reveal>
               ))}
             </div>
