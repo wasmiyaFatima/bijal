@@ -1,0 +1,37 @@
+# dependencies
+/node_modules
+
+# Next.js build output and caches
+/.next/
+/out/
+*.tsbuildinfo
+next-env.d.ts
+
+# environment variables and any local secrets (keep the real files local; commit only .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+credentials*.json
+service-account*.json
+
+# Vercel CLI: project and org ids, local token
+.vercel
+
+# local tooling and working files, not part of the site
+/.taste-skill/
+/.claude/
+/shots/
+/src-assets/
+*.bak
+
+# logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
