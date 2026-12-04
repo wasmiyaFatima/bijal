@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import { t, type Key, type Lang } from "@/lib/copy";
+import { carouselLabels, slideMeta, slideOrder, slideText } from "@/lib/slides";
+import { HeroCarousel, type CarouselSlide } from "./HeroCarousel";
 import { Header, LangSwitch } from "./Header";
 import { Icon, type IconName } from "./Icon";
 import { Logo } from "./Logo";
@@ -67,34 +69,67 @@ export function HomePage({ lang }: { lang: Lang }) {
     ["newsPillar3", "newsTopic3", { src: "/photos/lux-grund-1254.webp", width: 1254, height: 1254, alt: "The Grund quarter of Luxembourg City by the Alzette", position: "50% 60%" }],
   ];
 
+  const heroSlide = (
+    <div className="hero slide__hero">
+      <div className="hero__sun" aria-hidden="true" />
+      <div className="wrap hero__grid">
+        <Reveal className="hero__copy">
+          <Title as="h1" id="hero-h" eyebrow={T("heroEyebrow")} title={T("heroTitle")} />
+          <p className="lead">{T("heroLead")}</p>
+          <div className="btn-row">
+            <a className="btn btn--red" href="#membership">{T("heroJoin")} <Arrow /></a>
+            <a className="btn btn--outline" href="#events">{T("heroEvents")} <Arrow /></a>
+          </div>
+        </Reveal>
+        <Reveal className="hero__art" delay={0.15}>
+          <div role="img" aria-label={T("heroArtLabel")} style={{ position: "absolute", inset: 0 }}>
+            <span className="ring ring--a" aria-hidden="true" />
+            <span className="ring ring--b" aria-hidden="true" />
+            <figure className="orb orb--a"><Image {...img.lux} alt="" sizes="(min-width: 900px) 34vw, 72vw" priority /></figure>
+            <span className="disc" aria-hidden="true" />
+            <figure className="orb orb--b"><Image {...img.fuji} alt="" sizes="(min-width: 900px) 24vw, 52vw" priority /></figure>
+          </div>
+        </Reveal>
+      </div>
+    </div>
+  );
+
+  const slides: CarouselSlide[] = [
+    { id: "intro", theme: "light", label: T("heroEyebrow"), node: heroSlide },
+    ...slideOrder.map((id): CarouselSlide => {
+      const meta = slideMeta[id];
+      const tx = slideText[lang][id];
+      return {
+        id,
+        theme: "dark",
+        label: tx.eyebrow,
+        node: (
+          <div className="slide__photo">
+            <Image className="slide__img" src={meta.photo.src} width={meta.photo.width} height={meta.photo.height} alt="" sizes="100vw" style={{ objectPosition: meta.photo.position }} />
+            <div className="slide__shade" aria-hidden="true" />
+            <div className="wrap slide__inner">
+              <div className="slide__copy">
+                <p className="eyebrow">{tx.eyebrow}</p>
+                <h2 className="slide__title">{tx.title}</h2>
+                <p className="lead">{tx.line}</p>
+                <a className="btn btn--red" href={meta.href}>{tx.cta} <Arrow /></a>
+              </div>
+            </div>
+          </div>
+        ),
+      };
+    }),
+  ];
+
   return (
     <>
       <Header lang={lang} />
 
       <main id="main">
-        {/* ============ HERO ============ */}
-        <section className="hero" id="top" aria-labelledby="hero-h">
-          <div className="hero__sun" aria-hidden="true" />
-          <div className="wrap hero__grid">
-            <Reveal className="hero__copy">
-              <Title as="h1" id="hero-h" eyebrow={T("heroEyebrow")} title={T("heroTitle")} />
-              <p className="lead">{T("heroLead")}</p>
-              <div className="btn-row">
-                <a className="btn btn--red" href="#membership">{T("heroJoin")} <Arrow /></a>
-                <a className="btn btn--outline" href="#events">{T("heroEvents")} <Arrow /></a>
-              </div>
-            </Reveal>
-            <Reveal className="hero__art" delay={0.15}>
-              <div role="img" aria-label={T("heroArtLabel")} style={{ position: "absolute", inset: 0 }}>
-                <span className="ring ring--a" aria-hidden="true" />
-                <span className="ring ring--b" aria-hidden="true" />
-                <figure className="orb orb--a"><Image {...img.lux} alt="" sizes="(min-width: 900px) 34vw, 72vw" priority /></figure>
-                <span className="disc" aria-hidden="true" />
-                <figure className="orb orb--b"><Image {...img.fuji} alt="" sizes="(min-width: 900px) 24vw, 52vw" priority /></figure>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        {/* ============ HERO: a moving carousel. Slide 1 is the original hero; slides 2-5 are placeholder text to confirm. ============ */}
+        <div id="top">
+          <HeroCarousel labels={carouselLabels[lang]} slides={slides} />
+        </div>
 
         <div className="signal">
           <div className="signal__track">

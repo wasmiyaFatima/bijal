@@ -691,3 +691,76 @@ html[lang="ja"] .signal__list li { letter-spacing: .12em; }
     @keyframes lift { from { translate: 0 18px; opacity: .4; } to { translate: 0 0; opacity: 1; } }
   }
 }
+
+
+/* ==========================================================================
+   Hero carousel. Slides share one grid cell and cross-fade; slide 1 is the original hero.
+   ========================================================================== */
+.carousel { position: relative; --ctl: var(--navy); --ctl-bg: rgba(3, 16, 47, .06); --ctl-line: rgba(3, 16, 47, .18); }
+.carousel[data-theme="dark"] { --ctl: var(--ivory); --ctl-bg: rgba(255, 255, 255, .12); --ctl-line: rgba(255, 255, 255, .35); }
+.carousel__stage { display: grid; position: relative; overflow: hidden; }
+.slide { grid-area: 1 / 1; display: grid; align-items: center; min-width: 0; opacity: 0; visibility: hidden; transition: opacity .9s var(--ease), visibility 0s linear .9s; }
+.slide.is-active { opacity: 1; visibility: visible; transition: opacity .9s var(--ease), visibility 0s; }
+.slide__hero { width: 100%; padding-bottom: clamp(104px, 10vw, 136px); }
+
+/* the photograph slides */
+.slide__photo { position: relative; display: grid; align-items: center; min-height: clamp(560px, 78vh, 720px); background: var(--navy); overflow: hidden; }
+.slide__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 9s linear; }
+.slide.is-active .slide__img { transform: scale(1); }
+.slide__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(3, 16, 47, .9) 0%, rgba(3, 16, 47, .72) 38%, rgba(3, 16, 47, .2) 72%, rgba(3, 16, 47, .05) 100%); }
+.slide__inner { position: relative; padding-block: clamp(72px, 9vw, 120px) clamp(120px, 11vw, 152px); }
+.slide__copy { display: grid; gap: 22px; max-width: 40rem; justify-items: start; color: rgba(251, 248, 241, .86); }
+.slide__copy .eyebrow { color: var(--gold-soft); }
+.slide__title { font-family: var(--serif); font-weight: 700; color: var(--ivory); font-size: clamp(2.1rem, 1.4rem + 2.4vw, 3.6rem); line-height: 1.1; letter-spacing: -0.015em; }
+html[lang="ja"] .slide__title { font-weight: 600; font-size: clamp(1.9rem, 1.3rem + 2vw, 2.9rem); line-height: 1.35; }
+.slide__copy .lead { color: rgba(251, 248, 241, .86); max-width: 32rem; }
+.slide__copy > * { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.slide.is-active .slide__copy > * { opacity: 1; transform: none; }
+.slide.is-active .slide__copy > :nth-child(1) { transition-delay: .25s; }
+.slide.is-active .slide__copy > :nth-child(2) { transition-delay: .38s; }
+.slide.is-active .slide__copy > :nth-child(3) { transition-delay: .5s; }
+.slide.is-active .slide__copy > :nth-child(4) { transition-delay: .62s; }
+
+/* controls: previous / next, progress dots, counter, pause */
+.carousel__controls { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; pointer-events: none; }
+.carousel__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding-block: 0 clamp(24px, 3vw, 36px); }
+.carousel__bar > * { pointer-events: auto; }
+.carousel__nav { display: flex; gap: 10px; }
+.ctl { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: var(--ctl); background: var(--ctl-bg); border: 1px solid var(--ctl-line); cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), transform .35s var(--ease); }
+.ctl:hover { background: var(--ctl); color: var(--navy); border-color: var(--ctl); }
+.carousel[data-theme="light"] .ctl:hover { color: var(--ivory); }
+.ctl:active { transform: scale(.94); }
+.ctl--small { width: 38px; height: 38px; }
+.dots { display: flex; gap: 10px; align-items: center; }
+.dot { position: relative; width: 12px; height: 12px; padding: 0; border: 0; border-radius: 999px; cursor: pointer; background: var(--ctl-line); overflow: hidden; transition: width .5s var(--ease), background-color .4s var(--ease); }
+.dot.is-active { width: 56px; }
+.dot:hover { background: var(--ctl); }
+.dot__fill { position: absolute; inset: 0; background: var(--ctl); border-radius: inherit; transform-origin: 0 50%; transform: scaleX(0); animation: dot-fill linear forwards; }
+.dot__fill.is-paused { animation-play-state: paused; }
+@keyframes dot-fill { to { transform: scaleX(1); } }
+.carousel__side { display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+.counter { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.05rem; color: var(--ctl); letter-spacing: .06em; }
+.counter i { width: 22px; height: 1px; background: var(--ctl); opacity: .5; display: inline-block; }
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide.is-active { transition: none; }
+  .slide__img, .slide.is-active .slide__img { transform: none; transition: none; }
+  .slide__copy > * { opacity: 1; transform: none; transition: none; }
+  .dot__fill { animation: none; transform: scaleX(1); }
+}
+@media (max-width: 720px) {
+  .carousel__bar { grid-template-columns: auto 1fr auto; gap: 12px; }
+  .counter { display: none; }
+  .carousel__nav { gap: 8px; }
+  .ctl { width: 44px; height: 44px; }
+  .slide__shade { background: linear-gradient(180deg, rgba(3, 16, 47, .55) 0%, rgba(3, 16, 47, .82) 55%, rgba(3, 16, 47, .92) 100%); }
+  .slide__photo { min-height: 560px; align-items: end; }
+  .slide__inner { padding-block: 72px 124px; }
+  .dot.is-active { width: 40px; }
+}
+/* slides fill the stage: the photograph slides stretch to the height of the tallest slide */
+.slide { align-items: stretch; }
+.slide__photo { height: 100%; }
+.slide__hero { align-self: center; }
+/* a soft dark band under the controls, so they read on any photograph */
+.slide__shade { background: linear-gradient(0deg, rgba(3, 16, 47, .78) 0%, rgba(3, 16, 47, 0) 30%), linear-gradient(90deg, rgba(3, 16, 47, .9) 0%, rgba(3, 16, 47, .72) 38%, rgba(3, 16, 47, .28) 72%, rgba(3, 16, 47, .1) 100%); }
+@media (max-width: 720px) { .slide__shade { background: linear-gradient(180deg, rgba(3, 16, 47, .55) 0%, rgba(3, 16, 47, .82) 55%, rgba(3, 16, 47, .94) 100%); } }
