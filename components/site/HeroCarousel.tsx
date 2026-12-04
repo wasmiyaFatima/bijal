@@ -16,12 +16,10 @@ const DELAY = 7000;
 
 /**
  * The hero as a moving carousel: slides stack in one grid cell and cross-fade (opacity and transform only).
- * Autoplays every 7 s; pauses on hover, focus, a hidden tab, or with the pause button; never autoplays under
- * reduced motion. Previous / next, dots with a progress fill, arrow keys and swipe.
+ * Autoplays every 7 s; pauses on hover, focus or a hidden tab; never autoplays under reduced motion. Previous / next, dots with a progress fill, arrow keys and swipe.
  */
 export function HeroCarousel({ slides, labels }: { slides: CarouselSlide[]; labels: Labels }) {
   const [index, setIndex] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -42,7 +40,7 @@ export function HeroCarousel({ slides, labels }: { slides: CarouselSlide[]; labe
     };
   }, []);
 
-  const playing = !userPaused && !hovering && !focused && !hidden && !reduced;
+  const playing = !hovering && !focused && !hidden && !reduced;
 
   const go = useCallback((n: number) => setIndex(((n % count) + count) % count), [count]);
 
@@ -122,20 +120,7 @@ export function HeroCarousel({ slides, labels }: { slides: CarouselSlide[]; labe
             ))}
           </div>
 
-          <div className="carousel__side">
-            <span className="counter" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")} <i /> {String(count).padStart(2, "0")}
-            </span>
-            {!reduced && (
-              <button type="button" className="ctl ctl--small" onClick={() => setUserPaused((p) => !p)} aria-label={userPaused ? labels.play : labels.pause}>
-                {userPaused ? (
-                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2.2v9.6L11.5 7 3.5 2.2Z" fill="currentColor" /></svg>
-                ) : (
-                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2.2h2.4v9.6H3.5zM8.1 2.2h2.4v9.6H8.1z" fill="currentColor" /></svg>
-                )}
-              </button>
-            )}
-          </div>
+          <div aria-hidden="true" />
         </div>
       </div>
     </section>

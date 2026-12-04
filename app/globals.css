@@ -764,3 +764,29 @@ html[lang="ja"] .slide__title { font-weight: 600; font-size: clamp(1.9rem, 1.3re
 /* a soft dark band under the controls, so they read on any photograph */
 .slide__shade { background: linear-gradient(0deg, rgba(3, 16, 47, .78) 0%, rgba(3, 16, 47, 0) 30%), linear-gradient(90deg, rgba(3, 16, 47, .9) 0%, rgba(3, 16, 47, .72) 38%, rgba(3, 16, 47, .28) 72%, rgba(3, 16, 47, .1) 100%); }
 @media (max-width: 720px) { .slide__shade { background: linear-gradient(180deg, rgba(3, 16, 47, .55) 0%, rgba(3, 16, 47, .82) 55%, rgba(3, 16, 47, .94) 100%); } }
+
+
+/* ---- v4: slide 1 on the same navy gradient as the photograph slides; no counter or pause button ---- */
+.slide__hero { align-self: stretch; display: grid; align-items: center; }
+.slide__hero--navy { background: var(--grad-navy); padding-block: clamp(56px, 7vw, 96px) clamp(120px, 11vw, 152px); }
+.slide__hero--navy .hero__sun { background: radial-gradient(circle at 40% 60%, rgba(163, 22, 18, .28), rgba(163, 22, 18, 0) 66%); }
+.slide__hero--navy .eyebrow { color: var(--gold-soft); }
+.slide__hero--navy .eyebrow::before, .slide__hero--navy .rule { background: var(--gold-soft); }
+.slide__hero--navy .h1 { color: var(--ivory); }
+.slide__hero--navy .lead { color: rgba(251, 248, 241, .86); }
+.slide__hero--navy .btn--outline { background: rgba(255, 255, 255, .08); color: var(--ivory); border-color: rgba(251, 248, 241, .35); box-shadow: none; }
+.slide__hero--navy .btn--outline .btn__badge { background: rgba(255, 255, 255, .14); color: var(--ivory); }
+.slide__hero--navy .btn--outline:hover { background: var(--ivory); color: var(--navy); border-color: var(--ivory); }
+.slide__hero--navy .btn--outline:hover .btn__badge { background: rgba(3, 16, 47, .08); color: var(--navy); }
+.slide__hero--navy .ring { border-color: rgba(217, 191, 140, .6); }
+.slide__hero--navy .orb { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); }
+.slide__hero--navy .orb--b { border-color: rgba(10, 29, 71, .9); }
+.slide__hero--navy .orb::after { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+
+/* phones: the photograph fills the top of the slide and fades into the navy under the text,
+   so a wide photograph is never blown up to the height of a tall slide */
+@media (max-width: 720px) {
+  .slide__img { bottom: auto; height: 62%; object-position: 58% 40% !important; transform: none; }
+  .slide.is-active .slide__img { transform: none; }
+  .slide__shade { background: linear-gradient(180deg, rgba(3, 16, 47, .1) 0%, rgba(3, 16, 47, .35) 34%, #03102f 62%, #03102f 100%); }
+}

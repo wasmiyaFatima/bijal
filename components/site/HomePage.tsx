@@ -70,7 +70,7 @@ export function HomePage({ lang }: { lang: Lang }) {
   ];
 
   const heroSlide = (
-    <div className="hero slide__hero">
+    <div className="hero slide__hero slide__hero--navy">
       <div className="hero__sun" aria-hidden="true" />
       <div className="wrap hero__grid">
         <Reveal className="hero__copy">
@@ -95,7 +95,7 @@ export function HomePage({ lang }: { lang: Lang }) {
   );
 
   const slides: CarouselSlide[] = [
-    { id: "intro", theme: "light", label: T("heroEyebrow"), node: heroSlide },
+    { id: "intro", theme: "dark", label: T("heroEyebrow"), node: heroSlide },
     ...slideOrder.map((id): CarouselSlide => {
       const meta = slideMeta[id];
       const tx = slideText[lang][id];

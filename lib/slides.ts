@@ -17,7 +17,7 @@ export const slideMeta: Record<SlideId, { href: string; photo: { src: string; wi
   },
   hub: {
     href: "#hub",
-    photo: { src: "/photos/fuji-lux-composite-1000.webp", width: 1000, height: 941, alt: "Mount Fuji and Tokyo Tower above a Luxembourg bridge and old town", position: "70% 40%" },
+    photo: { src: "/photos/ai-hand-1600.webp", width: 1600, height: 900, alt: "A robotic hand and a human hand reaching toward each other over a city skyline", position: "72% 50%" },
   },
   desks: {
     href: "#japan-desk",
