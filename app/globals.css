@@ -1188,3 +1188,5 @@ html[lang="ja"] .org__tag { letter-spacing: .08em; }
 
 .contact > * { align-self: stretch; }
 .contact > * > .form, .contact .form { height: 100%; align-content: start; }
+.footer__phone > a { font-family: var(--sans); font-size: 1rem; gap: 8px; }
+.footer__phone > a svg { width: 18px; height: 18px; }
