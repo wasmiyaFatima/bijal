@@ -1,7 +1,8 @@
 import { t, type Lang } from "@/lib/copy";
 import { homePath } from "@/lib/paths";
 import { hrefFor, LangSwitch } from "./Header";
-import { Address } from "./Address";
+import { addressLabels, org } from "@/lib/contact";
+import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 
 /** The footer, shared by the home page and the About page. */
@@ -14,8 +15,6 @@ export function Footer({ lang, onHome = true, page = "home" }: { lang: Lang; onH
         <div className="footer__brand">
           <Logo href={onHome ? "#top" : homePath[lang]} />
           <p>{T("footerMission")}</p>
-          <Address lang={lang} variant="footer" />
-          <LangSwitch lang={lang} page={page} />
         </div>
         <div className="footer__col">
           <strong>{T("footerExplore")}</strong>
@@ -38,6 +37,20 @@ export function Footer({ lang, onHome = true, page = "home" }: { lang: Lang; onH
           <a href="/privacy/">{T("privacy")}</a>
           <a href="/terms/">{T("terms")}</a>
         </div>
+      </div>
+      <div className="wrap footer__contact">
+        <div className="footer__phone">
+          <span className="label">{addressLabels[lang].phone}</span>
+          <a href={`tel:${org.phone.replace(/[^+\d]/g, "")}`}><Icon name="phone" size={26} />{org.phone}</a>
+          <LangSwitch lang={lang} page={page} />
+        </div>
+        <address className="footer__address">
+          <span className="label">{addressLabels[lang].address}</span>
+          <strong>{org.legalName}</strong>
+          <span>{org.legalForm}</span>
+          <span>{org.street}, {org.postalCode} {org.city}</span>
+          <span>{org.country}</span>
+        </address>
       </div>
       <div className="wrap footer__bottom">
         <span>© 2026 BIJAL · {T("footerRights")}</span>
