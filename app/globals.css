@@ -1019,12 +1019,12 @@ html[lang="ja"] .org__tag { letter-spacing: .08em; }
 /* ==========================================================================
    About page v3: video hero, numbered editorial sections, contact panel (About only)
    ========================================================================== */
-.pagehero.section--video { position: relative; background: var(--navy); min-height: clamp(380px, 52vh, 560px); display: grid; align-items: end; }
+.pagehero.section--video { position: relative; background: var(--navy); min-height: clamp(560px, 82vh, 820px); display: grid; align-items: end; padding-block: clamp(120px, 14vw, 180px) clamp(56px, 7vw, 96px); }
 .pagehero.section--video .video-shade { background: linear-gradient(180deg, rgba(3, 16, 47, .55) 0%, rgba(3, 16, 47, .35) 40%, rgba(3, 16, 47, .8) 100%); }
 
 .ab-head { display: flex; align-items: flex-end; gap: clamp(16px, 3vw, 40px); margin-bottom: clamp(28px, 4vw, 48px); }
 .ab-head .h2 { margin-top: 8px; }
-.ab-num { font-family: var(--serif); font-size: clamp(4rem, 3rem + 5vw, 8rem); line-height: .8; font-weight: 300; color: transparent; -webkit-text-stroke: 1px var(--gold); letter-spacing: -.02em; }
+.ab-num { font-family: var(--serif); font-size: clamp(4rem, 3rem + 5vw, 8rem); line-height: .8; font-weight: 300; color: var(--gold); letter-spacing: -.02em; }
 .ab-lead { max-width: 46rem; margin-bottom: clamp(28px, 4vw, 48px); }
 .ab-label { margin: clamp(28px, 4vw, 44px) 0 14px; }
 
@@ -1100,3 +1100,5 @@ html[lang="ja"] .org__tag { letter-spacing: .08em; }
   .ab-area + .ab-area { padding-top: 24px; border-top: 1px solid var(--line); }
   .ab-contact__actions .btn { width: 100%; justify-content: center; }
 }
+
+@media (max-width: 860px) { .ab-head { flex-direction: column; align-items: flex-start; gap: 12px; } .ab-num { font-size: clamp(3.5rem, 18vw, 5rem); } }
