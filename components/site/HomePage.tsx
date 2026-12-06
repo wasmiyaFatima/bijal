@@ -468,7 +468,6 @@ export function HomePage({ lang }: { lang: Lang }) {
                   </div>
                   <span className="label">{T(k)}</span>
                   <h3 className="h3">{T(h)}</h3>
-                  <p className="small muted">{T("newsTopicNote")}</p>
                 </Reveal>
               ))}
             </div>

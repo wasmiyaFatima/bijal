@@ -1173,3 +1173,18 @@ html[lang="ja"] .org__tag { letter-spacing: .08em; }
 .footer__address strong { font-weight: 500; color: var(--navy); }
 .footer__address .label { margin-bottom: 6px; }
 @media (max-width: 700px) { .footer__address { text-align: left; } .footer__phone > a { white-space: normal; } }
+
+/* v6: alignment, red accents back on governance, smaller footer phone */
+.contact { align-items: stretch; }
+.contact__copy { display: flex; flex-direction: column; gap: 26px; }
+.contact__copy .address--card { margin-top: auto; }
+.ab-flow__step { border-top: 3px solid transparent; }
+.ab-flow__step.is-key { border-color: var(--red); background: #fffdf8; }
+.ab-principles { align-items: stretch; }
+.ab-principles li { grid-template-rows: 30px 1fr; }
+.ab-principles li span { background: var(--red); color: var(--ivory); border-color: var(--red); }
+.footer__phone > a { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.6rem); gap: 10px; }
+.footer__phone > a svg { width: 20px; height: 20px; }
+
+.contact > * { align-self: stretch; }
+.contact > * > .form, .contact .form { height: 100%; align-content: start; }
