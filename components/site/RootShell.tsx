@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inria_Serif, Noto_Sans_JP, Noto_Serif_JP, Poppins } from "next/font/google";
 import { t, type Lang } from "@/lib/copy";
 import { aboutText } from "@/lib/about";
+import { org } from "@/lib/contact";
 import { aboutPath } from "@/lib/paths";
 import "@/app/globals.css";
 
@@ -82,6 +83,7 @@ const orgLd = {
   alternateName: "BIJAL",
   legalName: "Business Initiative Japan-Luxembourg",
   url: SITE,
+  telephone: org.phone,
   address: {
     "@type": "PostalAddress",
     streetAddress: "24, boulevard des Scillas",

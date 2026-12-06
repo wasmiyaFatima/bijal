@@ -1,5 +1,5 @@
 // The association's registered address, as given by the client. The legal name and form stay in French in all languages.
-// The contact number has not been supplied yet: add it here and it appears on the home page and in the footer.
+// The contact number appears on the home page, in the footer and on the About page.
 import type { Lang } from "./copy";
 
 export const org = {
@@ -10,7 +10,7 @@ export const org = {
   city: "Howald",
   country: "Grand-Duché de Luxembourg",
   /** the contact number, e.g. "+352 ..." (not supplied yet) */
-  phone: "" as string,
+  phone: "+352 661 45 88 88" as string,
 };
 
 export const addressLabels: Record<Lang, { address: string; directions: string; phone: string }> = {
