@@ -101,7 +101,8 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
   const fonts = [serif.variable, sans.variable, lang === "ja" ? `${jpSerif.variable} ${jpSans.variable}` : ""].join(" ");
   return (
     <html lang={lang} className={fonts}>
-      <body>
+      {/* suppressHydrationWarning: browser extensions (Grammarly, ColorZilla ...) add attributes to <body> before React loads */}
+      <body suppressHydrationWarning>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
         {children}
       </body>
