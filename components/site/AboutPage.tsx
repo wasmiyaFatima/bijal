@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import { t, type Key, type Lang } from "@/lib/copy";
 import { aboutText } from "@/lib/about";
-import { whatsappUrl } from "@/lib/contact";
+import { addressLabels, directionsUrl, org, whatsappUrl } from "@/lib/contact";
 import { homePath } from "@/lib/paths";
 import { BackgroundVideo } from "./BackgroundVideo";
 import { Footer } from "./Footer";
@@ -30,7 +30,8 @@ export function AboutPage({ lang }: { lang: Lang }) {
   const T = (k: Key) => t(lang, k);
   const A = aboutText[lang];
   const home = homePath[lang];
-  
+  const L = addressLabels[lang];
+
   return (
     <>
       <Header lang={lang} onHome={false} page="about" />
@@ -177,17 +178,33 @@ export function AboutPage({ lang }: { lang: Lang }) {
         </section>
 
         {/* ============ CONTACT PANEL ============ */}
-        <section className="ab-contact" aria-labelledby="aboutcta-h">
+        <section className="section ab-contact" aria-labelledby="aboutcta-h">
+          <Image className="ab-contact__bg" src="/photos/flags-sunset-1600.webp" fill sizes="100vw" alt="" />
+          <div className="ab-contact__veil" aria-hidden="true" />
           <div className="wrap">
             <Reveal className="ab-contact__panel">
+              <Image className="ab-contact__mark" src="/brand/crest-480.webp" width={443} height={480} alt="" />
               <div className="ab-contact__copy">
                 <p className="eyebrow">{T("navContact")}</p>
                 <h2 id="aboutcta-h" className="h2">{A.ctaTitle}</h2>
                 <p className="lead">{A.ctaBody}</p>
+                <div className="ab-contact__actions">
+                  <a className="btn btn--red" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer">{T("governanceLink")} <Arrow /></a>
+                </div>
               </div>
-              <div className="ab-contact__actions">
-                <a className="btn btn--red" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer">{T("governanceLink")} <Arrow /></a>
-              </div>
+              <ul className="ab-contact__list">
+                <li>
+                  <span className="address__icon" aria-hidden="true"><Icon name="pin" size={22} /></span>
+                  <address>
+                    <span className="label">{L.address}</span>
+                    <strong>{org.legalName}</strong>
+                    <span>{org.legalForm}</span>
+                    <span>{org.street}, {org.postalCode} {org.city}</span>
+                    <span>{org.country}</span>
+                    <a className="link" href={directionsUrl} target="_blank" rel="noopener noreferrer">{L.directions}</a>
+                  </address>
+                </li>
+              </ul>
             </Reveal>
           </div>
         </section>

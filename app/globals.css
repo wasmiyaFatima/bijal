@@ -1162,21 +1162,3 @@ html[lang="ja"] .org__tag { letter-spacing: .08em; }
 .btn { white-space: normal; }
 
 .ab-contact__list .link { margin-top: 16px; }
-
-/* About v5: a compact contact strip at the foot of the page */
-.ab-contact { padding-block: clamp(36px, 5vw, 64px); background: var(--ivory); border-top: 1px solid var(--line); }
-.ab-contact__panel { padding: clamp(20px, 3vw, 32px); border-radius: var(--radius-lg); background: #fffdf8; border: 1px solid var(--line-soft); box-shadow: none; gap: clamp(20px, 4vw, 48px); align-items: center; }
-.ab-contact__panel::before { display: none; }
-.ab-contact__copy { gap: 10px; }
-.ab-contact__copy .h2 { font-size: clamp(1.4rem, 1.2rem + .8vw, 1.9rem); }
-.ab-contact__copy .lead { font-size: .95rem; }
-.ab-contact__copy .eyebrow { display: none; }
-.ab-contact__actions { margin-top: 4px; }
-.ab-contact__list li { grid-template-columns: 40px 1fr; gap: 14px; padding: 14px 0; font-size: .9rem; }
-.ab-contact__list .address__icon { width: 40px; height: 40px; }
-.ab-contact__tel { font-size: 1.15rem; }
-.ab-contact__list .link { margin-top: 8px; }
-
-.ab-contact__panel { grid-template-columns: minmax(0, 1fr) auto; }
-.ab-contact__actions { margin-top: 0; }
-@media (max-width: 700px) { .ab-contact__panel { grid-template-columns: minmax(0, 1fr); } .ab-contact__actions .btn { width: 100%; justify-content: center; } }
