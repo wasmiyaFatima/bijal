@@ -1,9 +1,8 @@
 import Image from "next/image";
-import { CountUp } from "@/components/motion/CountUp";
 import { Reveal } from "@/components/motion/Reveal";
 import { t, type Key, type Lang } from "@/lib/copy";
 import { aboutText } from "@/lib/about";
-import { addressLabels, directionsUrl, org } from "@/lib/contact";
+import { addressLabels, directionsUrl, org, whatsappUrl } from "@/lib/contact";
 import { homePath } from "@/lib/paths";
 import { BackgroundVideo } from "./BackgroundVideo";
 import { Footer } from "./Footer";
@@ -13,7 +12,7 @@ import { Icon, type IconName } from "./Icon";
 /*
   The About page. Content: the BIJAL "Governance and Community" PowerPoint
   (01 Introduction, 02 Governance, 03 Comité d'Honneur, 04 Our Team), in English and French;
-  the Japanese is our translation. The figures and the contact panel come from the website content.
+  the Japanese is our translation. The contact panel comes from the website content.
 */
 
 function Arrow() {
@@ -83,12 +82,6 @@ export function AboutPage({ lang }: { lang: Lang }) {
                 </ol>
               </Reveal>
             </div>
-            <Reveal className="figures">
-              <div className="figure"><strong><CountUp to={3} /></strong><span>{T("figureLang")}</span></div>
-              <div className="figure"><strong><CountUp to={2} /></strong><span>{T("figureMarkets")}</span></div>
-              <div className="figure"><strong><CountUp to={5} /></strong><span>{T("figureMembership")}</span></div>
-              <p className="figures__note">{T("figureNote")}</p>
-            </Reveal>
           </div>
         </section>
 
@@ -121,12 +114,6 @@ export function AboutPage({ lang }: { lang: Lang }) {
                 </Reveal>
               ))}
             </ol>
-            <Reveal className="ab-advisory">
-              <span className="org__tag">{A.honourEyebrow}</span>
-              <span className="icon-badge icon-badge--soft"><Icon name={structureIcons[3]} size={22} /></span>
-              <div><strong>{A.structure[3].name}</strong><p className="small">{A.structure[3].line}</p></div>
-            </Reveal>
-            <p className="small muted ab-note">{A.govNote}</p>
           </div>
         </section>
 
@@ -158,7 +145,6 @@ export function AboutPage({ lang }: { lang: Lang }) {
                     {A.roles.map((r) => <li key={r}>{r}</li>)}
                   </ul>
                 </Reveal>
-                <p className="status"><i aria-hidden="true" />{A.honourStatus}</p>
               </div>
             </div>
           </div>
@@ -203,8 +189,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
                 <h2 id="aboutcta-h" className="h2">{A.ctaTitle}</h2>
                 <p className="lead">{A.ctaBody}</p>
                 <div className="ab-contact__actions">
-                  <a className="btn btn--red" href={`${home}#contact`}>{T("governanceLink")} <Arrow /></a>
-                  <a className="btn btn--outline" href={`tel:${org.phone.replace(/[^+\d]/g, "")}`}>{org.phone}</a>
+                  <a className="btn btn--red" href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer">{T("governanceLink")} <Arrow /></a>
                 </div>
               </div>
               <ul className="ab-contact__list">

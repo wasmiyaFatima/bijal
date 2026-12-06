@@ -20,3 +20,11 @@ export const addressLabels: Record<Lang, { address: string; directions: string; 
 };
 
 export const directionsUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${org.street}, ${org.postalCode} ${org.city}, Luxembourg`)}`;
+
+const waText: Record<Lang, string> = {
+  en: "Hello BIJAL, I would like to know more about the association.",
+  fr: "Bonjour BIJAL, je souhaiterais en savoir plus sur l’association.",
+  ja: "BIJALについて詳しく知りたいのですが。",
+};
+/** Opens WhatsApp (app or web) with a short message to the association's number. */
+export const whatsappUrl = (lang: Lang) => `https://wa.me/${org.phone.replace(/\D/g, "")}?text=${encodeURIComponent(waText[lang])}`;
