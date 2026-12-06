@@ -1160,3 +1160,5 @@ html[lang="ja"] .org__tag { letter-spacing: .08em; }
 @media (max-width: 900px) { .about__story { grid-template-columns: minmax(0, 1fr); } }
 .about__story > *, .story { min-width: 0; }
 .btn { white-space: normal; }
+
+.ab-contact__list .link { margin-top: 16px; }

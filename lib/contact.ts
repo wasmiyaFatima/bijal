@@ -19,7 +19,7 @@ export const addressLabels: Record<Lang, { address: string; directions: string; 
   ja: { address: "所在地", directions: "地図で見る", phone: "電話" },
 };
 
-export const directionsUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${org.street}, ${org.postalCode} ${org.city}, Luxembourg`)}`;
+export const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${org.street}, ${org.postalCode} ${org.city}, Luxembourg`)}`;
 
 const waText: Record<Lang, string> = {
   en: "Hello BIJAL, I would like to know more about the association.",
