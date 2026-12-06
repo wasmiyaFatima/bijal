@@ -1,6 +1,7 @@
 import { t, type Lang } from "@/lib/copy";
 import { homePath } from "@/lib/paths";
 import { hrefFor, LangSwitch } from "./Header";
+import { Address } from "./Address";
 import { Logo } from "./Logo";
 
 /** The footer, shared by the home page and the About page. */
@@ -13,6 +14,7 @@ export function Footer({ lang, onHome = true, page = "home" }: { lang: Lang; onH
         <div className="footer__brand">
           <Logo href={onHome ? "#top" : homePath[lang]} />
           <p>{T("footerMission")}</p>
+          <Address lang={lang} variant="footer" />
           <LangSwitch lang={lang} page={page} />
         </div>
         <div className="footer__col">

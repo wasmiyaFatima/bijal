@@ -21,6 +21,8 @@ const paths: Record<string, React.ReactNode> = {
   guide: (<><path d="M12 6.5C10.5 5 8 4.5 3.5 4.5v14c4.5 0 7 .5 8.5 2 1.5-1.5 4-2 8.5-2v-14c-4.5 0-7 .5-8.5 2Z" /><path d="M12 6.5v14" /></>),
   play: (<><circle cx="12" cy="12" r="9" /><path d="M10 8.8v6.4l5.2-3.2L10 8.8Z" /></>),
   arrow: (<><path d="M4 12h15M14 7l5 5-5 5" /></>),
+  pin: (<><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" /><circle cx="12" cy="10" r="2.6" /></>),
+  phone: (<><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></>),
   plus: (<><path d="M12 5v14M5 12h14" /></>),
 };
 

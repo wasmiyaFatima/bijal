@@ -80,7 +80,15 @@ const orgLd = {
   "@type": "Organization",
   name: "BIJAL — Business Initiative Japan Luxembourg",
   alternateName: "BIJAL",
+  legalName: "Business Initiative Japan-Luxembourg",
   url: SITE,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "24, boulevard des Scillas",
+    postalCode: "L-2529",
+    addressLocality: "Howald",
+    addressCountry: "LU",
+  },
   logo: `${SITE}/brand/crest-160.png`,
   description:
     "A business initiative strengthening economic, commercial, cultural, innovation, startup, investment and institutional relations between Japan and Luxembourg.",

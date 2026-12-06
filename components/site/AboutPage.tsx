@@ -6,11 +6,12 @@ import { aboutText } from "@/lib/about";
 import { homePath } from "@/lib/paths";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
-import { Icon } from "./Icon";
+import { Icon, type IconName } from "./Icon";
 
 /*
-  The About page: the long version of the home page's About section.
-  Our story, governance, Comité d'Honneur, team. Governance, honour and team are placeholders until confirmed.
+  The About page. Content: the BIJAL "Governance and Community" PowerPoint
+  (01 Introduction, 02 Governance, 03 Comité d'Honneur, 04 Our Team), in English and French;
+  the Japanese is our translation. The seal, the figures and the closing band come from the website content.
 */
 
 function Arrow() {
@@ -31,13 +32,8 @@ function Title({ eyebrow, title, id }: { eyebrow: string; title: string; id: str
   );
 }
 
-function Avatar({ size = "md" }: { size?: "md" | "lg" }) {
-  return (
-    <span className={`avatar avatar--${size}`} aria-hidden="true">
-      <Icon name="person" size={size === "lg" ? 40 : 30} />
-    </span>
-  );
-}
+const areaIcons: IconName[] = ["compass", "calendar", "megaphone", "rocket"];
+const structureIcons: IconName[] = ["columns", "building", "person", "book"];
 
 export function AboutPage({ lang }: { lang: Lang }) {
   const T = (k: Key) => t(lang, k);
@@ -58,9 +54,9 @@ export function AboutPage({ lang }: { lang: Lang }) {
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">{A.crumbAbout}</span>
               </nav>
-              <p className="eyebrow">{A.crumbAbout}</p>
-              <h1 id="about-h1" className="h1 pagehero__title">{T("aboutTitle")}</h1>
-              <p className="lead">{T("aboutLead")}</p>
+              <p className="eyebrow">{A.chips[0]}</p>
+              <h1 id="about-h1" className="h1 pagehero__title">{A.crumbAbout}</h1>
+              <p className="lead">{A.introHeadline}</p>
               <ul className="chips" aria-label={A.crumbAbout}>
                 {(["#story", "#governance", "#honour", "#team"] as const).map((href, i) => (
                   <li key={href}><a className="chip" href={href}>{A.chips[i]}</a></li>
@@ -70,7 +66,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        {/* ============ OUR STORY ============ */}
+        {/* ============ 01 INTRODUCTION ============ */}
         <section className="section" id="story" aria-labelledby="story-h">
           <div className="wrap">
             <div className="about__story about__story--first">
@@ -82,14 +78,19 @@ export function AboutPage({ lang }: { lang: Lang }) {
                 </div>
               </Reveal>
               <Reveal className="story" delay={0.1}>
-                <p className="eyebrow">{T("storyEyebrow")}</p>
-                <h2 id="story-h" className="h2">{T("storyTitle")}</h2>
-                <p>{T("storyBody")}</p>
-                <ol className="points">
-                  {(["storyPoint1", "storyPoint2", "storyPoint3"] as Key[]).map((k, i) => (
-                    <li key={k}><span>0{i + 1}</span>{T(k)}</li>
+                <p className="eyebrow">{A.chips[0]}</p>
+                <h2 id="story-h" className="h2">{A.introHeadline}</h2>
+                <p className="lead">{A.introBody}</p>
+                <p className="label" style={{ marginTop: 10 }}>{A.missionLabel}</p>
+                <ol className="points points--mission">
+                  {A.mission.map((m, i) => (
+                    <li key={m}><span>0{i + 1}</span>{m}</li>
                   ))}
                 </ol>
+                <blockquote className="vision">
+                  <span className="label">{A.visionLabel}</span>
+                  <p>{A.vision}</p>
+                </blockquote>
               </Reveal>
             </div>
 
@@ -99,58 +100,39 @@ export function AboutPage({ lang }: { lang: Lang }) {
               <div className="figure"><strong><CountUp to={5} /></strong><span>{T("figureMembership")}</span></div>
               <p className="figures__note">{T("figureNote")}</p>
             </Reveal>
-
-            <div className="purpose">
-              {([["visionLabel", "visionTitle", "visionBody"], ["missionLabel", "missionTitle", "missionBody"], ["valuesLabel", "valuesTitle", "valuesBody"]] as Key[][]).map(([l, h, b], i) => (
-                <Reveal as="article" key={l} delay={i * 0.08}>
-                  <span className="index">0{i + 1} / {T(l)}</span>
-                  <h3 className="h3">{T(h)}</h3>
-                  <p>{T(b)}</p>
-                </Reveal>
-              ))}
-            </div>
           </div>
         </section>
 
-        {/* ============ GOVERNANCE ============ */}
+        {/* ============ 02 GOVERNANCE ============ */}
         <section className="section section--paper" id="governance" aria-labelledby="governance-h">
           <div className="wrap">
             <div className="gov">
               <Reveal className="gov__copy">
-                <Title id="governance-h" eyebrow={T("governanceLabel")} title={T("governanceTitle")} />
-                <p className="lead">{T("governanceBody")}</p>
+                <Title id="governance-h" eyebrow={A.govEyebrow} title={A.govTitle} />
+                <p className="lead">{A.govLead}</p>
+                <p className="label">{A.principlesLabel}</p>
+                <ul className="principles">
+                  {A.principles.map((p) => <li key={p}>{p}</li>)}
+                </ul>
+                <p className="small muted">{A.govNote}</p>
               </Reveal>
 
               <Reveal className="org" delay={0.1}>
                 <p className="label org__label">{A.structureLabel}</p>
-                <div className="org__node org__node--top">
-                  <span className="icon-badge icon-badge--soft"><Icon name="columns" size={22} /></span>
-                  <div><strong>{A.assembly.name}</strong><p className="small muted">{A.assembly.line}</p></div>
-                </div>
-                <span className="org__line" aria-hidden="true" />
-                <div className="org__board">
-                  <div className="org__boardhead">
-                    <strong>{A.board.name}</strong>
-                    <p className="small">{A.board.line}</p>
+                {A.structure.slice(0, 3).map((s, i) => (
+                  <div key={s.name} className="org__step">
+                    {i > 0 && <span className="org__line" aria-hidden="true" />}
+                    <div className={`org__node${i === 1 ? " org__node--navy" : ""}`}>
+                      <span className="icon-badge icon-badge--soft"><Icon name={structureIcons[i]} size={22} /></span>
+                      <div><strong>{s.name}</strong><p className="small">{s.line}</p></div>
+                    </div>
                   </div>
-                  <ul className="org__roles">
-                    {A.boardRoles.map((role) => (
-                      <li key={role}>
-                        <Avatar />
-                        <span><strong>{role}</strong><small>{A.tbc}</small></span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <span className="org__line" aria-hidden="true" />
-                <div className="org__pair">
-                  <div className="org__node">
-                    <span className="icon-badge icon-badge--soft"><Icon name="person" size={22} /></span>
-                    <div><strong>{A.ceo.name}</strong><p className="small muted">{A.ceo.line}</p></div>
-                  </div>
-                  <div className="org__node">
-                    <span className="icon-badge icon-badge--soft"><Icon name="network" size={22} /></span>
-                    <div><strong>{A.committees.name}</strong><p className="small muted">{A.committees.line}</p></div>
+                ))}
+                <div className="org__advisory">
+                  <span className="org__tag">{A.honourEyebrow}</span>
+                  <div className="org__node org__node--dashed">
+                    <span className="icon-badge icon-badge--soft"><Icon name={structureIcons[3]} size={22} /></span>
+                    <div><strong>{A.structure[3].name}</strong><p className="small">{A.structure[3].line}</p></div>
                   </div>
                 </div>
               </Reveal>
@@ -158,7 +140,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        {/* ============ COMITÉ D'HONNEUR ============ */}
+        {/* ============ 03 COMITÉ D'HONNEUR ============ */}
         <section className="section" id="honour" aria-labelledby="honour-h">
           <div className="wrap">
             <Reveal className="intro intro--split">
@@ -169,19 +151,24 @@ export function AboutPage({ lang }: { lang: Lang }) {
                 <p className="lead">{A.honourLead}</p>
               </div>
             </Reveal>
-            <ul className="honour">
-              {[0, 1, 2, 3, 4, 5].map((i) => (
-                <Reveal as="li" key={i} delay={(i % 3) * 0.07}>
-                  <span className="honour__ring"><Avatar size="lg" /></span>
-                  <strong>{A.honourTbc}</strong>
-                  <span className="label">{A.honourRole}</span>
-                </Reveal>
-              ))}
-            </ul>
+            <div className="honour2">
+              <Reveal className="honour2__role">
+                <p className="label">{A.roleLabel}</p>
+                <ul className="checks">
+                  {A.roles.map((r) => <li key={r}>{r}</li>)}
+                </ul>
+              </Reveal>
+              <Reveal className="honour2__comp" delay={0.1}>
+                <p className="label">{A.compositionLabel}</p>
+                <p className="lead">{A.composition1}</p>
+                <p>{A.composition2}</p>
+              </Reveal>
+            </div>
+            <p className="status honour2__status"><i aria-hidden="true" />{A.honourStatus}</p>
           </div>
         </section>
 
-        {/* ============ TEAM ============ */}
+        {/* ============ 04 OUR TEAM ============ */}
         <section className="section section--paper" id="team" aria-labelledby="team-h">
           <div className="wrap">
             <Reveal className="intro intro--split">
@@ -193,26 +180,20 @@ export function AboutPage({ lang }: { lang: Lang }) {
               </div>
             </Reveal>
 
-            <div className="team">
-              <Reveal as="article" className="member member--lead">
-                <Avatar size="lg" />
-                <div>
-                  <span className="label">{A.teamCeoRole}</span>
-                  <h3 className="h3">{A.tbc}</h3>
-                  <p className="small">{A.ceo.line}</p>
-                </div>
-              </Reveal>
-              {A.depts.map((d, i) => (
-                <Reveal as="article" className="member" key={d.name} delay={(i % 3) * 0.06}>
-                  <Avatar />
-                  <div>
-                    <span className="label">{A.headOf.replace("{n}", d.name)}</span>
-                    <h3 className="h3">{A.tbc}</h3>
-                    <p className="small muted">{d.line}</p>
-                  </div>
+            <div className="areas">
+              {A.areas.map((a, i) => (
+                <Reveal as="article" className="area" key={a.name} delay={i * 0.07}>
+                  <span className="icon-badge"><Icon name={areaIcons[i]} /></span>
+                  <h3 className="h3">{a.name}</h3>
+                  <p className="small">{a.line}</p>
                 </Reveal>
               ))}
             </div>
+
+            <Reveal className="commitment">
+              <span className="label">{A.commitmentLabel}</span>
+              <p>{A.commitment}</p>
+            </Reveal>
           </div>
         </section>
 

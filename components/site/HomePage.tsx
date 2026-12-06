@@ -7,6 +7,7 @@ import { carouselLabels, slideMeta, slideOrder, slideText } from "@/lib/slides";
 import { HeroCarousel, type CarouselSlide } from "./HeroCarousel";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { Address } from "./Address";
 import { BackgroundVideo } from "./BackgroundVideo";
 import { Flag } from "./Flag";
 import { Icon, type IconName } from "./Icon";
@@ -511,6 +512,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <Image src="/brand/crest-160.png" width={148} height={160} alt="" />
                 <div><strong>{T("secretariat")}</strong><small>{T("secretariatBody")}</small></div>
               </div>
+              <Address lang={lang} />
             </Reveal>
             <Reveal delay={0.1}>
               {/* no form service connected yet: the enquiry goes to a placeholder inbox on .example */}
