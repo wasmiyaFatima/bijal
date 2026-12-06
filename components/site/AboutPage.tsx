@@ -141,25 +141,31 @@ export function AboutPage({ lang }: { lang: Lang }) {
               </div>
             </Reveal>
             <div className="ab-honour">
-              <Reveal className="ab-honour__side">
-                <p className="lead">{A.honourLead}</p>
-                <p className="label">{A.compositionLabel}</p>
-                <p className="ab-honour__comp">{A.composition1}</p>
-                <p>{A.composition2}</p>
+              <Reveal className="ab-photo">
+                <Image src="/photos/lux-adolphe-bridge-1000.webp" fill sizes="(max-width: 860px) 100vw, 40vw" alt="" />
+                <span className="ab-photo__tag">{A.honourEyebrow}</span>
+              </Reveal>
+              <div className="ab-honour__body">
+                <Reveal className="ab-honour__side">
+                  <p className="lead">{A.honourLead}</p>
+                  <p className="label">{A.compositionLabel}</p>
+                  <p className="ab-honour__comp">{A.composition1}</p>
+                  <p>{A.composition2}</p>
+                </Reveal>
+                <Reveal className="ab-roles" delay={0.1}>
+                  <p className="label">{A.roleLabel}</p>
+                  <ul>
+                    {A.roles.map((r) => <li key={r}>{r}</li>)}
+                  </ul>
+                </Reveal>
                 <p className="status"><i aria-hidden="true" />{A.honourStatus}</p>
-              </Reveal>
-              <Reveal className="ab-roles" delay={0.1}>
-                <p className="label">{A.roleLabel}</p>
-                <ul>
-                  {A.roles.map((r) => <li key={r}>{r}</li>)}
-                </ul>
-              </Reveal>
+              </div>
             </div>
           </div>
         </section>
 
         {/* ============ 04 OUR TEAM ============ */}
-        <section className="section section--paper ab" id="team" aria-labelledby="team-h">
+        <section className="section ab ab--dark" id="team" aria-labelledby="team-h">
           <div className="wrap">
             <Reveal className="ab-head">
               <span className="ab-num" aria-hidden="true">04</span>
@@ -187,6 +193,8 @@ export function AboutPage({ lang }: { lang: Lang }) {
 
         {/* ============ CONTACT PANEL ============ */}
         <section className="section ab-contact" aria-labelledby="aboutcta-h">
+          <Image className="ab-contact__bg" src="/photos/flags-sunset-1600.webp" fill sizes="100vw" alt="" />
+          <div className="ab-contact__veil" aria-hidden="true" />
           <div className="wrap">
             <Reveal className="ab-contact__panel">
               <Image className="ab-contact__mark" src="/brand/crest-480.webp" width={443} height={480} alt="" />
