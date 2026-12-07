@@ -1190,3 +1190,17 @@ html[lang="ja"] .org__tag { letter-spacing: .08em; }
 .contact > * > .form, .contact .form { height: 100%; align-content: start; }
 .footer__phone > a { font-family: var(--sans); font-size: 1rem; gap: 8px; }
 .footer__phone > a svg { width: 18px; height: 18px; }
+
+/* About dropdown in the header */
+.nav__drop { position: relative; display: flex; align-items: center; }
+.nav__drop > a { display: inline-flex; align-items: center; gap: 6px; }
+.nav__drop > a svg { transition: transform .3s var(--ease); }
+.nav__menu { position: absolute; top: 100%; left: -18px; min-width: 230px; padding: 10px; display: grid; background: #fffdf8; border: 1px solid var(--line-soft); border-top: 2px solid var(--red); border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .25s var(--ease), transform .25s var(--ease), visibility .25s; z-index: 60; }
+.nav__drop::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; }
+.nav__drop:hover .nav__menu, .nav__drop:focus-within .nav__menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav__drop:hover > a svg, .nav__drop:focus-within > a svg { transform: rotate(180deg); }
+.nav__menu a { padding: 11px 14px; border-radius: 8px; font-size: .82rem; letter-spacing: .02em; }
+.nav__menu a::after { display: none; }
+.nav__menu a:hover, .nav__menu a:focus-visible { background: var(--paper); color: var(--red); }
+.sheet nav a.sheet__sub { font-family: var(--sans); font-size: 1rem; padding: 10px 0 10px 22px; color: var(--text); border-bottom: 0; position: relative; }
+.sheet nav a.sheet__sub::before { content: ""; position: absolute; left: 4px; top: 50%; width: 10px; height: 1px; background: var(--gold); }

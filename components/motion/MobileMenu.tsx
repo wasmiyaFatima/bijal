@@ -4,7 +4,7 @@ import { AnimatePresence, m } from "motion/react";
 import { useEffect, useState } from "react";
 import { MotionScope } from "./MotionScope";
 
-type Item = { href: string; label: string };
+type Item = { href: string; label: string; sub?: boolean };
 
 /** The menu under 1180px: a full-height sheet that slides down; closes on a link, Escape or the button. */
 function Menu({ items, openLabel, closeLabel, children }: { items: Item[]; openLabel: string; closeLabel: string; children: React.ReactNode }) {
@@ -44,7 +44,7 @@ function Menu({ items, openLabel, closeLabel, children }: { items: Item[]; openL
           >
             <nav aria-label="Menu">
               {items.map((it) => (
-                <a key={it.href} href={it.href} onClick={() => setOpen(false)}>
+                <a key={it.href} href={it.href} className={it.sub ? "sheet__sub" : undefined} onClick={() => setOpen(false)}>
                   {it.label}
                 </a>
               ))}
