@@ -3,6 +3,7 @@
 > BIJAL (Business Initiative Japan-Luxembourg) is a non-profit association (association sans but lucratif) based in Howald, Luxembourg. It connects Japan and Luxembourg through business, innovation, investment and cultural exchange, and is a professional platform for collaboration, knowledge sharing and excellence. The website is published in English, French and Japanese.
 
 Key facts:
+- Official name: BIJAL, short for Business Initiative Japan-Luxembourg (written in capitals; there is no other brand name)
 - Legal name: Business Initiative Japan-Luxembourg (BIJAL), association sans but lucratif
 - Address: 24, boulevard des Scillas, L-2529 Howald, Grand-Duché de Luxembourg
 - Phone and WhatsApp: +352 661 45 88 88
@@ -10,6 +11,14 @@ Key facts:
 - Membership categories: Corporate, SME, Startup, Individual, Institutional
 - Governance: General Assembly, Board of Directors, Executive Management, advised by a Comité d'Honneur
 - Status: membership, events, the Business Hub and the knowledge center are being launched; dates and names are published only once confirmed
+
+## En français
+
+BIJAL (Business Initiative Japan-Luxembourg) est une association sans but lucratif établie à Howald, au Luxembourg. Elle relie le Japon et le Luxembourg par les affaires, l’innovation, l’investissement et les échanges culturels. Adresse : 24, boulevard des Scillas, L-2529 Howald. Téléphone et WhatsApp : +352 661 45 88 88. Adhésions : entreprises, PME, startups, particuliers, institutions. Gouvernance : Assemblée générale, Conseil d’administration, Direction exécutive, avec un Comité d’honneur.
+
+## 日本語
+
+BIJAL（Business Initiative Japan-Luxembourg、日本・ルクセンブルク ビジネスイニシアティブ）は、ルクセンブルクのハワルドに拠点を置く非営利団体（association sans but lucratif）です。ビジネス、イノベーション、投資、文化交流を通じて日本とルクセンブルクをつなぎます。所在地：24, boulevard des Scillas, L-2529 Howald, Luxembourg。電話・WhatsApp：+352 661 45 88 88。会員区分：企業、中小企業、スタートアップ、個人、機関。
 
 ## Main pages
 
