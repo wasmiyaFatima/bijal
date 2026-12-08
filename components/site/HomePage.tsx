@@ -7,6 +7,8 @@ import { carouselLabels, slideMeta, slideOrder, slideText } from "@/lib/slides";
 import { HeroCarousel, type CarouselSlide } from "./HeroCarousel";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { homePath } from "@/lib/paths";
+import { homeDescriptions, homeTitles, JsonLd, pageGraph } from "@/lib/seo";
 import { Address } from "./Address";
 import { BackgroundVideo } from "./BackgroundVideo";
 import { Flag } from "./Flag";
@@ -130,6 +132,7 @@ export function HomePage({ lang }: { lang: Lang }) {
     <>
       <Header lang={lang} />
 
+      <JsonLd data={pageGraph({ lang, path: homePath[lang], name: homeTitles[lang], description: homeDescriptions[lang] })} />
       <main id="main">
         {/* ============ HERO: a moving carousel. Slide 1 is the original hero; slides 2-5 are placeholder text to confirm. ============ */}
         <div id="top">

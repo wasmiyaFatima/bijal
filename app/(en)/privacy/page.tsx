@@ -4,6 +4,8 @@ import { LegalPage } from "@/components/site/LegalPage";
 export const metadata: Metadata = {
   title: "Privacy notice: BIJAL",
   description: "How the Business Initiative Japan–Luxembourg handles the details sent through its membership enquiry form.",
+  alternates: { canonical: "/privacy/" },
+  openGraph: { type: "website", url: "/privacy/", siteName: "BIJAL", images: [{ url: "/share.jpg", width: 1200, height: 630 }] },
 };
 
 export default function Privacy() {

@@ -4,6 +4,8 @@ import { LegalPage } from "@/components/site/LegalPage";
 export const metadata: Metadata = {
   title: "Terms of use: BIJAL",
   description: "The terms for using the Business Initiative Japan–Luxembourg website during the founding phase.",
+  alternates: { canonical: "/terms/" },
+  openGraph: { type: "website", url: "/terms/", siteName: "BIJAL", images: [{ url: "/share.jpg", width: 1200, height: 630 }] },
 };
 
 export default function Terms() {

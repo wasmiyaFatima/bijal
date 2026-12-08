@@ -1,0 +1,10 @@
+{
+  "name": "BIJAL: Business Initiative Japan-Luxembourg",
+  "short_name": "BIJAL",
+  "description": "Connecting Japan and Luxembourg for business, innovation and growth.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fbf8f1",
+  "theme_color": "#03102f",
+  "icons": [{ "src": "/icon.png", "sizes": "512x512", "type": "image/png" }, { "src": "/apple-icon.png", "sizes": "180x180", "type": "image/png" }]
+}

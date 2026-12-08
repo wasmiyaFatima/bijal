@@ -3,7 +3,8 @@ import { Reveal } from "@/components/motion/Reveal";
 import { t, type Key, type Lang } from "@/lib/copy";
 import { aboutText } from "@/lib/about";
 import { addressLabels, directionsUrl, org, whatsappUrl } from "@/lib/contact";
-import { homePath } from "@/lib/paths";
+import { aboutPath, homePath } from "@/lib/paths";
+import { JsonLd, pageGraph } from "@/lib/seo";
 import { BackgroundVideo } from "./BackgroundVideo";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
@@ -36,6 +37,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
     <>
       <Header lang={lang} onHome={false} page="about" />
 
+      <JsonLd data={pageGraph({ lang, path: aboutPath[lang], name: A.metaTitle, description: A.metaDescription, type: "AboutPage", crumbs: [{ name: A.crumbHome, path: home }, { name: A.crumbAbout, path: aboutPath[lang] }] })} />
       <main id="main">
         {/* ============ PAGE HERO (video) ============ */}
         <section className="pagehero section--video" aria-labelledby="about-h1">
