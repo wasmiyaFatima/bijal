@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Terms of use: BIJAL",
   description: "The terms for using the Business Initiative Japan–Luxembourg website during the founding phase.",
   alternates: { canonical: "/terms/" },
-  openGraph: { type: "website", url: "/terms/", siteName: "BIJAL", images: [{ url: "/share.jpg", width: 1200, height: 630 }] },
+  openGraph: { type: "website", url: "/terms/", siteName: "BIJAL", images: [{ url: "/bijal-logo-1200.jpg", width: 1200, height: 1200 }] },
 };
 
 export default function Terms() {

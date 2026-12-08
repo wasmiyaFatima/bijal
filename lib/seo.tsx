@@ -7,7 +7,7 @@ import { org } from "./contact";
 export const SITE = "https://bijalconnect.com";
 export const ORG_ID = `${SITE}/#organization`;
 export const WEBSITE_ID = `${SITE}/#website`;
-export const SHARE_IMAGE = { url: `${SITE}/share.jpg`, width: 1200, height: 630 };
+export const SHARE_IMAGE = { url: `${SITE}/bijal-logo-1200.jpg`, width: 1200, height: 1200 };
 export const homeTitles: Record<Lang, string> = {
   en: "BIJAL: Japan–Luxembourg Business Network and Market Entry",
   fr: "BIJAL : réseau d’affaires Japon–Luxembourg",
@@ -34,7 +34,7 @@ export const siteGraph = {
         "BIJAL (Business Initiative Japan-Luxembourg) is a non-profit association in Luxembourg that connects Japan and Luxembourg through business, innovation, investment and cultural exchange: a professional platform for collaboration, knowledge sharing and excellence.",
       slogan: "Connecting Japan and Luxembourg for Business, Innovation and Growth",
       url: `${SITE}/`,
-      logo: { "@type": "ImageObject", "@id": `${SITE}/#logo`, url: `${SITE}/icon.png`, width: 512, height: 512, caption: "BIJAL" },
+      logo: { "@type": "ImageObject", "@id": `${SITE}/#logo`, url: `${SITE}/bijal-logo-512.png`, width: 512, height: 512, caption: "BIJAL: Business Initiative Japan-Luxembourg" },
       image: { "@type": "ImageObject", url: SHARE_IMAGE.url, width: SHARE_IMAGE.width, height: SHARE_IMAGE.height },
       telephone: org.phone,
       address: {

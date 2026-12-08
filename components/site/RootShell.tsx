@@ -41,12 +41,12 @@ export function metadataFor(lang: Lang): Metadata {
       title: homeTitles[lang],
       description: homeDescriptions[lang],
       url: PATHS[lang],
-      images: [{ url: "/share.jpg", width: SHARE_IMAGE.width, height: SHARE_IMAGE.height, alt: "BIJAL, Business Initiative Japan Luxembourg", type: "image/jpeg" }],
+      images: [{ url: "/bijal-logo-1200.jpg", width: SHARE_IMAGE.width, height: SHARE_IMAGE.height, alt: "BIJAL, Business Initiative Japan Luxembourg", type: "image/jpeg" }],
       locale: locales[lang],
       alternateLocale: Object.values(locales).filter((l) => l !== locales[lang]),
       siteName: "BIJAL",
     },
-    twitter: { card: "summary_large_image", title: homeTitles[lang], description: homeDescriptions[lang], images: ["/share.jpg"] },
+    twitter: { card: "summary", title: homeTitles[lang], description: homeDescriptions[lang], images: ["/bijal-logo-1200.jpg"] },
   };
 }
 
