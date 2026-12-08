@@ -25,4 +25,4 @@ User-agent: MistralAI-User
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://bijal-theta.vercel.app/sitemap.xml
+Sitemap: https://bijalconnect.com/sitemap.xml

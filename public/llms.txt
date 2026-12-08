@@ -22,19 +22,19 @@ BIJAL（Business Initiative Japan-Luxembourg、日本・ルクセンブルク �
 
 ## Main pages
 
-- [Home (English)](https://bijal-theta.vercel.app/): what BIJAL does, the Japan and Luxembourg market desks, membership, events, Business Hub, knowledge center, partners and contact
-- [About BIJAL (English)](https://bijal-theta.vercel.app/about/): introduction, mission and vision, governance, Comité d'Honneur and team
-- [Accueil (français)](https://bijal-theta.vercel.app/fr/): the home page in French
-- [À propos de BIJAL (français)](https://bijal-theta.vercel.app/fr/about/): the About page in French
-- [ホーム（日本語）](https://bijal-theta.vercel.app/ja/): the home page in Japanese
-- [BIJALについて（日本語）](https://bijal-theta.vercel.app/ja/about/): the About page in Japanese
+- [Home (English)](https://bijalconnect.com/): what BIJAL does, the Japan and Luxembourg market desks, membership, events, Business Hub, knowledge center, partners and contact
+- [About BIJAL (English)](https://bijalconnect.com/about/): introduction, mission and vision, governance, Comité d'Honneur and team
+- [Accueil (français)](https://bijalconnect.com/fr/): the home page in French
+- [À propos de BIJAL (français)](https://bijalconnect.com/fr/about/): the About page in French
+- [ホーム（日本語）](https://bijalconnect.com/ja/): the home page in Japanese
+- [BIJALについて（日本語）](https://bijalconnect.com/ja/about/): the About page in Japanese
 
 ## Full text
 
-- [llms-full.txt](https://bijal-theta.vercel.app/llms-full.txt): the English site content in one plain-text file
+- [llms-full.txt](https://bijalconnect.com/llms-full.txt): the English site content in one plain-text file
 
 ## Optional
 
-- [Privacy notice](https://bijal-theta.vercel.app/privacy/)
-- [Terms of use](https://bijal-theta.vercel.app/terms/)
-- [Sitemap](https://bijal-theta.vercel.app/sitemap.xml)
+- [Privacy notice](https://bijalconnect.com/privacy/)
+- [Terms of use](https://bijalconnect.com/terms/)
+- [Sitemap](https://bijalconnect.com/sitemap.xml)

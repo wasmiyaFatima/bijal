@@ -4,7 +4,7 @@
 import type { Lang } from "./copy";
 import { org } from "./contact";
 
-export const SITE = "https://bijal-theta.vercel.app";
+export const SITE = "https://bijalconnect.com";
 export const ORG_ID = `${SITE}/#organization`;
 export const WEBSITE_ID = `${SITE}/#website`;
 export const SHARE_IMAGE = { url: `${SITE}/share.jpg`, width: 1200, height: 630 };

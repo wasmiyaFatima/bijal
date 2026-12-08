@@ -1,6 +1,6 @@
 # BIJAL: Business Initiative Japan-Luxembourg (full site text, English)
 
-Source: https://bijal-theta.vercel.app/ (also in French at /fr/ and Japanese at /ja/)
+Source: https://bijalconnect.com/ (also in French at /fr/ and Japanese at /ja/)
 
 ## Who BIJAL is
 
@@ -106,4 +106,4 @@ BIJAL welcomes organizations that want to strengthen practical cooperation betwe
 Business Initiative Japan-Luxembourg, association sans but lucratif
 24, boulevard des Scillas, L-2529 Howald, Grand-Duché de Luxembourg
 Phone and WhatsApp: +352 661 45 88 88
-Website: https://bijal-theta.vercel.app/
+Website: https://bijalconnect.com/
