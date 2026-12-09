@@ -11,6 +11,7 @@ import { homePath } from "@/lib/paths";
 import { homeDescriptions, homeTitles, JsonLd, pageGraph } from "@/lib/seo";
 import { Address } from "./Address";
 import { BackgroundVideo } from "./BackgroundVideo";
+import { BrochureViewer, type BrochureLabels } from "./BrochureViewer";
 import { Flag } from "./Flag";
 import { Icon, type IconName } from "./Icon";
 
@@ -52,6 +53,12 @@ function Title({ eyebrow, title, id, as = "h2" }: { eyebrow: string; title: stri
   );
 }
 
+const brochureLabels: Record<Lang, BrochureLabels> = {
+  en: { open: "View our brochure", title: "BIJAL membership brochure", download: "Download PDF", close: "Close the brochure", prev: "Previous slide", next: "Next slide", slide: "Slide", of: "of" },
+  fr: { open: "Voir notre brochure", title: "Brochure d’adhésion BIJAL", download: "Télécharger le PDF", close: "Fermer la brochure", prev: "Diapositive précédente", next: "Diapositive suivante", slide: "Diapositive", of: "sur" },
+  ja: { open: "パンフレットを見る", title: "BIJAL 会員パンフレット", download: "PDFをダウンロード", close: "パンフレットを閉じる", prev: "前のスライド", next: "次のスライド", slide: "スライド", of: "/" },
+};
+
 export function HomePage({ lang }: { lang: Lang }) {
   const T = (k: Key) => t(lang, k);
 
@@ -86,6 +93,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="btn-row">
             <a className="btn btn--red" href="#membership">{T("heroJoin")} <Arrow /></a>
             <a className="btn btn--outline" href="#events">{T("heroEvents")} <Arrow /></a>
+            <BrochureViewer labels={brochureLabels[lang]} className="btn btn--brochure" />
           </div>
         </Reveal>
         <Reveal className="hero__art" delay={0.15}>
