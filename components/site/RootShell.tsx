@@ -32,6 +32,8 @@ export function metadataFor(lang: Lang): Metadata {
     manifest: "/site.webmanifest",
     formatDetection: { telephone: true, address: true, email: false },
     applicationName: "BIJAL",
+    // Google Search Console ownership (URL-prefix property https://bijalconnect.com/). Keep it: removing it unverifies the site.
+    verification: { google: "Ye5SnkUnYA0iVj0xyPnWeGg8MYmftJsdOZeiUPkjaoU" },
     alternates: {
       canonical: PATHS[lang],
       languages: { en: PATHS.en, fr: PATHS.fr, ja: PATHS.ja, "x-default": PATHS.en },
