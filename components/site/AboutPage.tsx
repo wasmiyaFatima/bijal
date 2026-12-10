@@ -6,6 +6,8 @@ import { addressLabels, directionsUrl, org, whatsappUrl } from "@/lib/contact";
 import { aboutPath, homePath } from "@/lib/paths";
 import { JsonLd, pageGraph } from "@/lib/seo";
 import { BackgroundVideo } from "./BackgroundVideo";
+import { FaqSection } from "./FaqSection";
+import { aboutFaq } from "@/lib/faq";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Icon, type IconName } from "./Icon";
@@ -178,6 +180,9 @@ export function AboutPage({ lang }: { lang: Lang }) {
             </Reveal>
           </div>
         </section>
+
+        {/* ============ FAQ ============ */}
+        <FaqSection block={aboutFaq[lang]} id="faq" path={aboutPath[lang]} />
 
         {/* ============ CONTACT PANEL ============ */}
         <section className="section ab-contact" aria-labelledby="aboutcta-h">

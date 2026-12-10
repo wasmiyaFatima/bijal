@@ -11,6 +11,9 @@ import { homePath } from "@/lib/paths";
 import { homeDescriptions, homeTitles, JsonLd, pageGraph } from "@/lib/seo";
 import { Address } from "./Address";
 import { BackgroundVideo } from "./BackgroundVideo";
+import { SiteForm } from "./SiteForm";
+import { FaqSection } from "./FaqSection";
+import { homeFaq } from "@/lib/faq";
 import { BrochureViewer, type BrochureLabels } from "./BrochureViewer";
 import { Flag } from "./Flag";
 import { Icon, type IconName } from "./Icon";
@@ -492,6 +495,9 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
+        {/* ============ FAQ: plain answers to the questions people search for ============ */}
+        <FaqSection block={homeFaq[lang]} id="faq" path={homePath[lang]} />
+
         {/* ============ NEWSLETTER (navy) ============ */}
         <section className="section section--red" id="newsletter" aria-labelledby="newsletter-h">
           <div className="wrap newsletter">
@@ -500,14 +506,13 @@ export function HomePage({ lang }: { lang: Lang }) {
               <p className="lead">{T("newsletterLead")}</p>
             </Reveal>
             <Reveal delay={0.1}>
-              {/* no mailing service connected yet: the address goes to a placeholder inbox on .example */}
-              <form className="newsletter__form" action="mailto:news@bijal.example" method="post" encType="text/plain">
+              <SiteForm kind="newsletter" lang={lang} className="newsletter__form">
                 <label htmlFor="n-email">{T("emailLabel")}</label>
                 <div className="newsletter__row">
                   <input id="n-email" name="email" type="email" autoComplete="email" required placeholder={T("emailPlaceholder")} />
                   <button className="btn btn--light" type="submit">{T("subscribe")} <Arrow /></button>
                 </div>
-              </form>
+              </SiteForm>
             </Reveal>
           </div>
         </section>
@@ -525,8 +530,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               <Address lang={lang} />
             </Reveal>
             <Reveal delay={0.1}>
-              {/* no form service connected yet: the enquiry goes to a placeholder inbox on .example */}
-              <form className="form" action="mailto:hello@bijal.example" method="post" encType="text/plain">
+              <SiteForm kind="contact" lang={lang} className="form">
                 <p className="label full">{T("contactFormLabel")}</p>
                 <div className="field">
                   <label htmlFor="f-name">{T("nameLabel")}</label>
@@ -556,7 +560,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   <textarea id="f-message" name="message" rows={5} required />
                 </div>
                 <button className="btn btn--navy" type="submit">{T("sendEnquiry")} <Arrow /></button>
-              </form>
+              </SiteForm>
             </Reveal>
           </div>
         </section>

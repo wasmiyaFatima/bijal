@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
-// Static export: the taste-skill gate checks the built page in out/ (--root out).
+// Pages are still prerendered as static HTML; the server part is only /api/form (Resend).
 const nextConfig: NextConfig = {
-  output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,

@@ -669,8 +669,8 @@ export const copy = {
     "二国間のビジネス機会を探る企業、投資家、機関のためのハイレベルな交流の場です。"
   ],
   "eventDetails": [
-    "Receive programme updates",
-    "Recevoir les actualités du programme",
+    "Get programme updates",
+    "Suivre le programme",
     "プログラム情報を受け取る"
   ],
   "eventCategoryCommunity": [
@@ -854,8 +854,8 @@ export const copy = {
     "現地アドバイザー・サービス事業者"
   ],
   "requestGuide": [
-    "Request a market-entry conversation",
-    "Échanger sur votre entrée sur le marché",
+    "Discuss your market entry",
+    "Parler de votre implantation",
     "市場参入について相談する"
   ],
   "luxDeskEyebrow": [
